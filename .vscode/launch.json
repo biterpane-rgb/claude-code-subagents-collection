@@ -1,0 +1,38 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "web-ui: dev server",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}/web-ui",
+      "serverReadyAction": {
+        "pattern": "- Local:.+(https?://\\S+)",
+        "uriFormat": "%s",
+        "action": "debugWithChrome",
+        "webRoot": "${workspaceFolder}/web-ui"
+      }
+    },
+    {
+      "name": "bwc-cli: run",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/packages/bwc-cli/dist/index.js",
+      "args": "${input:bwcArgs}",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "bwc-cli: debug build",
+      "console": "integratedTerminal",
+      "outFiles": ["${workspaceFolder}/packages/bwc-cli/dist/**/*.js"],
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "bwcArgs",
+      "type": "promptString",
+      "description": "Arguments for bwc, e.g. list",
+      "default": "--help"
+    }
+  ]
+}
