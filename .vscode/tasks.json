@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "bwc-cli: debug build",
+      "type": "shell",
+      "command": "npx tsup --sourcemap --no-minify",
+      "options": { "cwd": "${workspaceFolder}/packages/bwc-cli" },
+      "problemMatcher": "$tsc",
+      "presentation": { "reveal": "silent" }
+    },
+    {
+      "label": "bwc-cli: typecheck",
+      "type": "shell",
+      "command": "npm run typecheck",
+      "options": { "cwd": "${workspaceFolder}/packages/bwc-cli" },
+      "problemMatcher": {
+        "base": "$tsc",
+        "fileLocation": ["relative", "${workspaceFolder}/packages/bwc-cli"]
+      }
+    },
+    {
+      "label": "web-ui: typecheck",
+      "type": "shell",
+      "command": "npx tsc --noEmit",
+      "options": { "cwd": "${workspaceFolder}/web-ui" },
+      "problemMatcher": {
+        "base": "$tsc",
+        "fileLocation": ["relative", "${workspaceFolder}/web-ui"]
+      }
+    },
+    {
+      "label": "validate: subagents",
+      "type": "shell",
+      "command": "node scripts/validate-subagents.js",
+      "problemMatcher": []
+    },
+    {
+      "label": "validate: commands",
+      "type": "shell",
+      "command": "node scripts/validate-commands.js",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "eslint.workingDirectories": [
+    { "directory": "packages/bwc-cli", "changeProcessCWD": true },
+    { "directory": "web-ui", "changeProcessCWD": true }
+  ],
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "css.lint.unknownAtRules": "ignore",
+  "search.exclude": {
+    "**/dist": true,
+    "**/.next": true,
+    "**/package-lock.json": true,
+    "web-ui/public/registry.json": true
+  }
+}
